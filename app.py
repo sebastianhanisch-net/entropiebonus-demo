@@ -325,7 +325,7 @@ $$\sigma_T^{\ast 2} = \frac{\tau\,T}{2\sum_{t=0}^{T-1} (R + B^\top V_{t+1} B)}.$
 **Stellgrenze.** Klemme: $u = \mathrm{clip}(z, -u_{\max}, u_{\max})$, $z \sim \mathcal N(-kx, \sigma^2)$, belohnt wird die Entropie von $z$. Die Kosten bleiben für große $\sigma$ beschränkt, wenn $k$ mit $\sigma$ mitwächst, die Entropie wächst unbegrenzt.
 tanh: $u = u_{\max}\tanh(z)$, belohnt wird die Entropie von $u$: $H(u) = H(z) + \mathbb E[\ln(u_{\max}(1-\tanh^2 z))]$.
 
-**Lernen.** REINFORCE verschiebt $K$ und $\ln\sigma$; für $\ln\sigma$ ist die Schätzung $\overline{(\varepsilon^2-1)\,A} - \tau$ (A: Restkosten minus Basislinie, gemittelt über Episoden und Schritte).
+**Lernen.** Ein Verfahren in Anlehnung an REINFORCE (Restkosten je Schritt, Basislinie aus demselben Stapel, natürliche, normierte oder gekappte Schritte; die Sätze der Arbeit werden nicht in Anspruch genommen) verschiebt $K$ und $\ln\sigma$; für $\ln\sigma$ ist die Schätzung $\overline{(\varepsilon^2-1)\,A} - \tau$ (A: Restkosten minus Basislinie, gemittelt über Episoden und Schritte).
 
 **Literatur.** T. Haarnoja, A. Zhou, P. Abbeel, S. Levine: *Soft Actor-Critic*, 2018, arXiv 1801.01290 (in Teilen gelesen): die Entropie im Ziel. H. Wang, T. Zariphopoulou, X. Y. Zhou: *Reinforcement Learning in Continuous Time and Space: A Stochastic Control Approach*, JMLR 21, 2020
 (in Teilen gelesen): im linear-quadratischen Fall in stetiger Zeit mit Diskont hängt der beste Mittelwert nicht an der Temperatur, die Varianz wächst linear mit ihr. R. J. Williams, *Machine Learning* 8, 1992 (in Teilen gelesen): REINFORCE mit Gauß-Einheit.

@@ -4,7 +4,7 @@ Demo der Reihe „Stetige Aktionen“ in den Konzepte-Demos für die Website „
 Diese Demo fragt, **wie breit** er dabei würfeln soll, ob das Lernen diese Breite findet und wann ein **Entropiebonus** (eine Belohnung für breites Würfeln) die gelernte Regel besser macht.
 
 Zwei Strecken: **eine Zahl** (x' = x + u + w, Störung 0,5, Kosten x² + u²) und ein **Wagen** (Ort und Geschwindigkeit, gesteuert wird die Beschleunigung, Störung 0,2). Die Regel ist linear, u = −K·x,
-dazu kommt beim Lernen σ·ε mit normalverteiltem ε. Gelernt wird mit REINFORCE (Gradientenlerner mit Basislinie), ab der Regel 0,6·K\*.
+dazu kommt beim Lernen σ·ε mit normalverteiltem ε. Gelernt wird in Anlehnung an REINFORCE (Gradientenlerner mit Basislinie, Näheres unter „Literatur“), ab der Regel 0,6·K\*.
 
 ## Die Kernfrage
 
@@ -127,7 +127,7 @@ Je Schrittzahl ist eine eigene Einstellung gewählt: die Spalten zeigen nicht, w
 - H. Wang, T. Zariphopoulou, X. Y. Zhou: *Reinforcement Learning in Continuous Time and Space*, JMLR 21, 2020 (in Teilen gelesen): im linear-quadratischen Fall in stetiger Zeit mit Diskont hängt der beste Mittelwert nicht an der Temperatur, die Varianz ist linear in ihr. Hier: diskrete Zeit und mittlere Kosten, eigene Herleitung.
 - Z. Ahmed, N. Le Roux, M. Norouzi, D. Schuurmans: *Understanding the Impact of Entropy on Policy Optimization*, 2019, arXiv 1811.11214 (in Teilen gelesen): Entropie kann die Landschaft bei Aufgaben mit mehreren Optima glätten; ohne Stellgrenze sind die linear-quadratischen Strecken hier keine solche Aufgabe.
 - Y. Fujita, S. Maeda: *Clipped Action Policy Gradient*, 2018, arXiv 1802.07564 (in Teilen gelesen).
-- R. J. Williams: *Simple statistical gradient-following algorithms for connectionist reinforcement learning*, Machine Learning 8, 1992 (in Teilen gelesen).
+- R. J. Williams: *Simple statistical gradient-following algorithms for connectionist reinforcement learning*, Machine Learning 8, 1992 (in Teilen gelesen). „REINFORCE“ steht hier für ein Verfahren in Anlehnung an Williams (1992, Machine Learning 8, 229–256, Abschnitte 4 bis 6), nicht für dessen Verfahren unverändert: Die Demo verrechnet je Schritt die Restkosten der Episode (in der Arbeit: eine Bewertung am Episodenende, den Fall je Schritt deutet sie nur an) und schätzt die Basislinie aus demselben Stapel (dort darf die Basislinie nicht von den Ausgaben der Politik abhängen). Auch natürliche, normierte oder gekappte Schritte gehen über ihre Form hinaus (dort hängt die Schrittweite höchstens von den Gewichten und der Zeit ab). Die Sätze der Arbeit nimmt die Demo deshalb nicht in Anspruch. Der Entropiebonus kommt hier hinzu.
 - R. S. Sutton, A. G. Barto: *Reinforcement Learning*, 2. Aufl., 2018, Abschnitt 13.7 (in Teilen gelesen): Gauß-Politik für stetige Aktionen.
 
 ## Tests
